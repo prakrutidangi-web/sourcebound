@@ -1,0 +1,49 @@
+# Sourcebound
+
+A team knowledge workspace where every AI answer links to the exact passage that
+supports it.
+
+**Status: in development.** The database schema, service skeletons and test setup
+exist. Accounts, uploads, search and AI features are not built yet.
+
+## Run it locally
+
+You need Docker, Node.js 26 and [uv](https://docs.astral.sh/uv/). uv installs
+Python 3.12 if it is missing.
+
+```sh
+cp .env.example .env     # then change the password in both places
+npm install
+(cd apps/ai && uv sync)
+docker compose up -d --wait db
+npm run db:migrate
+npm run dev              # http://127.0.0.1:5180
+```
+
+Or run everything in containers:
+
+```sh
+docker compose --profile app up --build
+```
+
+Both ways use ports 5180 and 4100, so run one at a time.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm test` | API and AI tests, against a real PostgreSQL database |
+| `npm run typecheck` | TypeScript and mypy |
+| `npm run lint` | ESLint, Prettier and Ruff |
+| `npm run db:migrate` | Applies new migrations |
+| `npm run db:reset` | **Erases** and rebuilds the local database |
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `apps/web` | React interface |
+| `apps/api` | Express API, the only service browsers can reach |
+| `apps/ai` | Private Python service for search and AI |
+| `db/migrations` | Plain SQL migrations |
+| `docs/decisions` | Decision records |

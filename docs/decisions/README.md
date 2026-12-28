@@ -1,0 +1,10 @@
+# Decision records
+
+Each record states a problem, the options, the choice and what it costs.
+
+| # | Decision |
+|---|---|
+| [0001](0001-owners-cannot-see-restricted.md) | Workspace owners do not automatically see restricted documents |
+| [0002](0002-visibility-as-sql-function.md) | The visibility rule is one SQL function |
+| [0003](0003-files-in-postgres.md) | Uploaded files are stored in PostgreSQL |
+| [0004](0004-hide-saved-work-after-access-loss.md) | Saved answers and reports are hidden when access to a source is lost |

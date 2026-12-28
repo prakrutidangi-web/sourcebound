@@ -1,0 +1,4 @@
+package-lock.json
+dist
+apps/ai
+*.md

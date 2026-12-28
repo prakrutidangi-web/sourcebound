@@ -1,0 +1,72 @@
+# `docker compose up -d db`                   database only, for local development
+# `docker compose --profile app up --build`   the whole stack in containers
+#
+# Every published port is bound to 127.0.0.1, so nothing is reachable from
+# other machines on the network.
+name: sourcebound
+
+x-database-url: &database-url postgres://sourcebound:${POSTGRES_PASSWORD:?copy .env.example to .env}@db:5432/sourcebound
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.2-pg17
+    environment:
+      POSTGRES_USER: sourcebound
+      POSTGRES_DB: sourcebound
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env}
+    ports:
+      - '127.0.0.1:5440:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      # -h forces TCP: during first-time setup Postgres listens only on a local
+      # socket, and would look ready before it accepts real connections.
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U sourcebound -d sourcebound']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Runs once, applies pending migrations, then exits.
+  migrate:
+    profiles: [app]
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    command: ['node', 'apps/api/dist/db/migrate.js']
+    environment:
+      DATABASE_URL: *database-url
+    depends_on:
+      db: { condition: service_healthy }
+
+  ai:
+    profiles: [app]
+    build: { context: apps/ai }
+    environment:
+      DATABASE_URL: *database-url
+    # No published port: only the api container can reach this service.
+    expose: ['8100']
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  api:
+    profiles: [app]
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    environment:
+      DATABASE_URL: *database-url
+      API_HOST: 0.0.0.0
+      API_PORT: '4100'
+      AI_SERVICE_URL: http://ai:8100
+    ports:
+      - '127.0.0.1:4100:4100'
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      ai: { condition: service_healthy }
+
+  web:
+    profiles: [app]
+    build: { context: ., dockerfile: apps/web/Dockerfile }
+    ports:
+      - '127.0.0.1:5180:8080'
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  db-data:

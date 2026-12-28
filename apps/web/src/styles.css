@@ -1,0 +1,32 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #1d2521;
+  background: #f6f7f4;
+}
+main {
+  max-width: 28rem;
+  margin: 12vh auto;
+  padding: 0 1.25rem;
+}
+dl > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #cfd6d0;
+}
+dd {
+  margin: 0;
+  color: #566059;
+}
+dd[data-state='ok'] {
+  color: #17663f;
+}
+dd[data-state='unavailable'] {
+  color: #a32a1c;
+}
+button {
+  margin-top: 1rem;
+  padding: 0.6rem 1rem;
+  font: inherit;
+}

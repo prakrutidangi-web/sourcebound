@@ -1,0 +1,36 @@
+{
+  "name": "sourcebound",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,ai,web -c blue,green,magenta \"npm run dev -w apps/api\" \"npm run dev:ai\" \"npm run dev -w apps/web\"",
+    "dev:ai": "cd apps/ai && uv run --env-file ../../.env uvicorn sourcebound_ai.main:app --reload --host 127.0.0.1 --port 8100",
+    "db:migrate": "npm run db:migrate -w apps/api",
+    "db:reset": "npm run db:reset -w apps/api",
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces && cd apps/ai && uv run mypy",
+    "lint": "eslint . && prettier --check . && cd apps/ai && uv run ruff check && uv run ruff format --check",
+    "format": "prettier --write . && cd apps/ai && uv run ruff format",
+    "test": "npm run test:api && npm run test:ai",
+    "test:api": "npm test -w apps/api",
+    "test:ai": "cd apps/ai && uv run --env-file ../../.env pytest"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}
