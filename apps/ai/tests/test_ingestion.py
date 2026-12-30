@@ -6,7 +6,8 @@ import pytest
 from sourcebound_ai import ingestion
 from sourcebound_ai.extraction import ExtractedText
 from sourcebound_ai.ingestion import GAVE_UP, ingest_document
-from sourcebound_ai.queue import Connection
+from sourcebound_ai.queue import Connection, renew_lease
+from sourcebound_ai.reprocess import queue_all
 from sourcebound_ai.worker import run_once
 from tests.pdfs import make_pdf
 from tests.test_queue import job_row, set_running
@@ -42,6 +43,45 @@ def test_saves_text_and_pages(conn: Connection, add_document: AddDocument) -> No
         (document_id,),
     ).fetchall()
     assert pages == [("Page one",), ("Page two",)]
+
+
+def test_saves_searchable_passages_that_match_the_text(
+    conn: Connection, add_document: AddDocument
+) -> None:
+    document_id = add_document(("Launch 🚀 day is Monday. " * 100).encode())
+    ingest_document(conn, set_running(conn, document_id), "a")
+    rows = conn.execute(
+        """
+        select c.content = substring(t.content from c.start_char + 1
+                                     for c.end_char - c.start_char),
+               round(vector_norm(c.embedding)::numeric, 3) = 1
+        from chunks c join document_texts t using (document_id) where document_id = %s
+        """,
+        (document_id,),
+    ).fetchall()
+    assert len(rows) > 1
+    assert set(rows) == {(True, True)}
+
+
+def test_processing_again_replaces_the_old_passages(
+    conn: Connection, add_document: AddDocument
+) -> None:
+    document_id = add_document(b"One passage.")
+    assert run_once(conn, "a")
+    assert (queue_all(conn), queue_all(conn)) == (1, 0)  # never queued twice
+    assert run_once(conn, "a")
+    rows = conn.execute("select content from chunks where document_id = %s", (document_id,))
+    assert rows.fetchall() == [("One passage.",)]
+
+
+def test_a_long_job_renews_its_lease_while_embedding(
+    conn: Connection, add_document: AddDocument
+) -> None:
+    document_id = add_document(b"Hello.")
+    job = set_running(conn, document_id, worker="a", lease=1)
+    assert renew_lease(conn, job, "a") is True
+    assert float(str(job_row(conn, document_id)["lease_left"])) > 100
+    assert renew_lease(conn, job, "someone else") is False
 
 
 def test_an_unreadable_file_fails_at_once_with_the_reason(

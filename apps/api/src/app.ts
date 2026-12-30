@@ -5,6 +5,7 @@ import { Sessions } from './auth/sessions.ts';
 import { documentRoutes, workspaceDocumentRoutes } from './documents/routes.ts';
 import { handleErrors, notFound } from './errors.ts';
 import { requireSameOrigin } from './same-origin.ts';
+import { searchRoutes } from './search.ts';
 import { workspaceRoutes } from './workspaces/routes.ts';
 
 export interface AppDependencies {
@@ -75,6 +76,7 @@ export function createApp({
   app.use(express.json({ limit: '100kb' }));
   app.use('/api/auth', authRoutes(pool, sessions));
   app.use('/api/workspaces', workspaceDocumentRoutes(pool, sessions));
+  app.use('/api/workspaces', searchRoutes(pool, sessions, aiServiceUrl));
   app.use('/api/workspaces', workspaceRoutes(pool, sessions));
   app.use('/api/documents', documentRoutes(pool, sessions));
 

@@ -5,9 +5,12 @@ description = "Search, answers, document processing and research agent for Sourc
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "fastapi>=0.169.1",
+    "numpy>=2.6.0",
+    "onnxruntime>=1.32.0",
     "psycopg[binary,pool]>=3.3.11",
     "pydantic-settings>=2.16.4",
     "pypdf[crypto]>=7.4.2",
+    "tokenizers>=1.0.1",
     "uvicorn>=0.58.0",
 ]
 
@@ -15,8 +18,8 @@ dependencies = [
 package = false
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["."]
+testpaths = ["tests", "../../experiments"]
+pythonpath = [".", "../../experiments"]
 
 [tool.ruff]
 line-length = 100
@@ -26,12 +29,13 @@ select = ["E", "F", "I", "UP", "B", "SIM", "S", "ASYNC"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S101"]  # tests use assert
+"**/test_*.py" = ["S101"]
 
 [tool.mypy]
 strict = true
 plugins = ["pydantic.mypy"]
 files = ["sourcebound_ai", "tests", "../../experiments"]
-mypy_path = "."
+mypy_path = ".:../../experiments"
 
 [dependency-groups]
 dev = [

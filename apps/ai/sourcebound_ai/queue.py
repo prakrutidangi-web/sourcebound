@@ -11,8 +11,8 @@ from uuid import UUID
 import psycopg
 from psycopg.rows import class_row
 
-# Longer than the slowest job (extraction stops after 60 seconds), so a lease only
-# runs out when a worker has really died.
+# Longer than any step of a job (extraction stops after 60 seconds, and embedding renews
+# the lease as it goes), so a lease only runs out when a worker has really died.
 LEASE_SECONDS = 180
 
 Connection = psycopg.Connection[tuple[object, ...]]
@@ -66,6 +66,20 @@ def claim_job(conn: Connection, worker: str, lease_seconds: int = LEASE_SECONDS)
     with conn.cursor(row_factory=class_row(Job)) as cur:
         cur.execute(CLAIM_SQL, {"worker": worker, "lease_seconds": lease_seconds})
         return cur.fetchone()
+
+
+def renew_lease(
+    conn: Connection, job: Job, worker: str, lease_seconds: int = LEASE_SECONDS
+) -> bool:
+    """Extends the deadline of a long job. Returns False if this worker no longer holds it."""
+    cur = conn.execute(
+        """
+        update jobs set lease_expires_at = now() + make_interval(secs => %s)
+        where id = %s and status = 'running' and locked_by = %s and attempts = %s
+        """,
+        (lease_seconds, job.id, worker, job.attempts),
+    )
+    return cur.rowcount == 1
 
 
 def finish_job(conn: Connection, job: Job, worker: str) -> bool:

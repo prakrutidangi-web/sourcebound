@@ -20,6 +20,9 @@ Option 3, run with ONNX Runtime, which avoids installing PyTorch. The model is p
 revision `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a` and the file's SHA-256 is
 `828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35`.
 
+ONNX Runtime reports usage to Microsoft by default. `sourcebound_ai/__init__.py` turns
+that off before the library loads.
+
 ## Tradeoffs
 
 - English only.

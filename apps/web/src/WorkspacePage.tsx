@@ -2,10 +2,11 @@ import { Link, NavLink, useParams } from 'react-router';
 import type { Workspace } from './api.ts';
 import { Documents } from './Documents.tsx';
 import { Members } from './Members.tsx';
+import { Search } from './Search.tsx';
 import { LoadError, Loading } from './ui.tsx';
 import { useResource } from './useResource.ts';
 
-export function WorkspacePage({ tab }: { tab: 'documents' | 'members' }) {
+export function WorkspacePage({ tab }: { tab: 'documents' | 'search' | 'members' }) {
   const { workspaceId } = useParams();
   const path = `/workspaces/${workspaceId}`;
   const [workspace, reload] = useResource<{ workspace: Workspace }>(path);
@@ -33,11 +34,12 @@ export function WorkspacePage({ tab }: { tab: 'documents' | 'members' }) {
         <NavLink to={`/w/${id}`} end>
           Documents
         </NavLink>
+        <NavLink to={`/w/${id}/search`}>Search</NavLink>
         <NavLink to={`/w/${id}/members`}>Members</NavLink>
       </nav>
-      {tab === 'documents' ? (
-        <Documents workspacePath={path} canUpload={role !== 'viewer'} />
-      ) : (
+      {tab === 'documents' && <Documents workspacePath={path} canUpload={role !== 'viewer'} />}
+      {tab === 'search' && <Search workspacePath={path} />}
+      {tab === 'members' && (
         <Members path={path} isOwner={role === 'owner'} onOwnRoleChange={reload} />
       )}
     </>

@@ -6,6 +6,9 @@ ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never PATH="/app
 # Dependencies first, so changing our code does not reinstall them.
 COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev
+# The model is also kept apart from our other code, because it is a 133 MB download.
+COPY sourcebound_ai/embedding.py sourcebound_ai/__init__.py ./sourcebound_ai/
+RUN python -m sourcebound_ai.embedding
 COPY sourcebound_ai ./sourcebound_ai
 
 RUN useradd --system app

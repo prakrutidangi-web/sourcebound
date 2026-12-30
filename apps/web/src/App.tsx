@@ -50,6 +50,7 @@ export function App() {
         <Route element={<Layout />}>
           <Route index element={<WorkspacesPage />} />
           <Route path="/w/:workspaceId" element={<WorkspacePage tab="documents" />} />
+          <Route path="/w/:workspaceId/search" element={<WorkspacePage tab="search" />} />
           <Route path="/w/:workspaceId/members" element={<WorkspacePage tab="members" />} />
           <Route path="/d/:documentId" element={<DocumentPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />

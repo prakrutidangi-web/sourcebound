@@ -33,6 +33,17 @@ export interface DocumentText {
   pages: { number: number; start: number; end: number }[];
 }
 
+/** A passage found by search. Text files have no page. */
+export interface SearchResult {
+  id: number;
+  documentId: string;
+  title: string;
+  start: number;
+  end: number;
+  content: string;
+  page: number | null;
+}
+
 export class ApiError extends Error {
   readonly status: number;
   /** Problems with individual form fields, keyed by field name. */

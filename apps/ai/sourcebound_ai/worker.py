@@ -14,6 +14,7 @@ import uuid
 import psycopg
 
 from sourcebound_ai.config import Settings
+from sourcebound_ai.embedding import get_embedder
 from sourcebound_ai.ingestion import GAVE_UP, ingest_document, mark_document_failed
 from sourcebound_ai.queue import Connection, claim_job, fail_exhausted_jobs
 
@@ -59,6 +60,7 @@ def run(database_url: str, stop: threading.Event) -> None:
 
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    get_embedder()  # stop now with a clear message if the model is missing
     stop = threading.Event()
     # On a normal shutdown, finish the current job and take no more.
     for signum in (signal.SIGTERM, signal.SIGINT):

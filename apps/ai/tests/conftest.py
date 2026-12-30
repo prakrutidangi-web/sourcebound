@@ -20,7 +20,7 @@ def database_url() -> str:
     with psycopg.connect(development, dbname="postgres", autocommit=True) as conn:
         conn.execute(f"drop database if exists {TEST_DATABASE} with (force)")
         conn.execute(f"create database {TEST_DATABASE}")
-    url = psycopg.conninfo.make_conninfo(development, dbname=TEST_DATABASE)
+    url = f"{development.rpartition('/')[0]}/{TEST_DATABASE}"
     with psycopg.connect(url) as conn:
         for path in sorted(MIGRATIONS.glob("*.sql")):
             conn.execute(path.read_bytes())

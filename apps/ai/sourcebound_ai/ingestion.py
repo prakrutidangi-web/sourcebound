@@ -3,8 +3,11 @@
 import logging
 from uuid import UUID
 
+from sourcebound_ai.chunking import Chunk, chunk_text
+from sourcebound_ai.embedding import get_embedder, to_sql
 from sourcebound_ai.extraction import ExtractedText, UnreadableFile, extract_text
-from sourcebound_ai.queue import Connection, Job, fail_job, finish_job
+from sourcebound_ai.queue import Connection, Job, fail_job, finish_job, renew_lease
+from sourcebound_ai.search import CHUNK_OVERLAP, CHUNK_TOKENS
 
 logger = logging.getLogger(__name__)
 
@@ -12,7 +15,7 @@ GAVE_UP = "Processing failed several times. Delete this document and upload it a
 
 
 def ingest_document(conn: Connection, job: Job, worker: str) -> None:
-    """Extracts and saves a document's text. Always leaves the job finished or failed."""
+    """Makes a document readable and searchable. Always leaves the job finished or failed."""
     document_id = job.document_id
     if document_id is None:
         raise ValueError(f"job {job.id} has no document")
@@ -30,12 +33,30 @@ def ingest_document(conn: Connection, job: Job, worker: str) -> None:
         conn.execute("update documents set status = 'processing' where id = %s", (document_id,))
         data, media_type = row
         extracted = extract_text(bytes(data), str(media_type))  # type: ignore[call-overload]
-        _save(conn, job, worker, document_id, extracted)
+        passages = _embed(conn, job, worker, extracted.content)
+        if passages is None:
+            logger.warning("job %s was taken over or deleted; stopping", job.id)
+            return
+        _save(conn, job, worker, document_id, extracted, passages)
     except UnreadableFile as error:
         _record_failure(conn, job, worker, document_id, str(error), retry=False)
     except Exception as error:
         logger.exception("job %s failed on attempt %s", job.id, job.attempts)
         _record_failure(conn, job, worker, document_id, repr(error), retry=True)
+
+
+def _embed(conn: Connection, job: Job, worker: str, text: str) -> list[tuple[Chunk, str]] | None:
+    """Every chunk with its vector, or None if this worker no longer holds the job."""
+    embedder = get_embedder()
+    chunks = chunk_text(text, CHUNK_TOKENS, CHUNK_OVERLAP, embedder.count_tokens)
+    vectors = [""] * len(chunks)
+    for positions, batch in embedder.embed_passages([chunk.content for chunk in chunks]):
+        for position, vector in zip(positions, batch, strict=True):
+            vectors[position] = to_sql(vector)
+        # A very large file takes minutes, which is longer than one lease.
+        if not renew_lease(conn, job, worker):
+            return None
+    return list(zip(chunks, vectors, strict=True))
 
 
 def _lock_document(conn: Connection, document_id: UUID) -> None:
@@ -45,9 +66,14 @@ def _lock_document(conn: Connection, document_id: UUID) -> None:
 
 
 def _save(
-    conn: Connection, job: Job, worker: str, document_id: UUID, extracted: ExtractedText
+    conn: Connection,
+    job: Job,
+    worker: str,
+    document_id: UUID,
+    extracted: ExtractedText,
+    passages: list[tuple[Chunk, str]],
 ) -> None:
-    """Saves the text and finishes the job together, so neither can exist alone."""
+    """Saves the text and passages and finishes the job together, so none can exist alone."""
     with conn.transaction():
         _lock_document(conn, document_id)
         if not finish_job(conn, job, worker):
@@ -70,6 +96,21 @@ def _save(
                 [
                     (document_id, number, page.start, page.end)
                     for number, page in enumerate(extracted.pages, start=1)
+                ],
+            )
+        # Replacing old passages here means a search sees all of the old ones or all of the
+        # new ones, never a mixture.
+        conn.execute("delete from chunks where document_id = %s", (document_id,))
+        with conn.cursor() as cur:
+            cur.executemany(
+                """
+                insert into chunks
+                  (document_id, ordinal, start_char, end_char, content, embedding)
+                values (%s, %s, %s, %s, %s, %s::vector)
+                """,
+                [
+                    (document_id, ordinal, chunk.start, chunk.end, chunk.content, vector)
+                    for ordinal, (chunk, vector) in enumerate(passages)
                 ],
             )
         conn.execute(
