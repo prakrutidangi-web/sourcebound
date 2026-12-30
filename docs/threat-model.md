@@ -41,7 +41,35 @@ lock an account's owner out for up to 15 minutes at a time.
 | A viewer calls an owner's route directly | The server checks the role; hidden buttons are only a convenience | Yes |
 | A removed member keeps working | The role is read from the database on every request | Yes |
 
+## Reading documents without permission
+
+| Threat | Defence | Tested |
+|---|---|---|
+| Opening a restricted document by its ID | Every read goes through `visible_documents` | Yes: list, details, text and file |
+| Learning that a restricted document exists | Same 404 as for an invented ID | Yes |
+| Keeping access after a share is removed | Checked on every request | Yes |
+| Old shares returning when a document is restricted again | Names are deleted when it is opened to everyone | Yes |
+| Changing sharing without being the uploader | Checked on the server | Yes |
+
+**Not covered:** the app cannot take back what someone already read or downloaded.
+
+## Malicious uploads
+
+| Threat | Defence | Tested |
+|---|---|---|
+| A file that lies about its type | Type comes from the name and content, not the browser's claim | Yes |
+| Huge files | 10 MB limit in the API and the database; role checked before reading | Limit yes, order no |
+| A PDF that hangs the parser | 60 second limit | Yes |
+| A small PDF that expands to use all memory | 1 GB limit per file, on Linux only | By hand, in the container |
+| A PDF that exploits the parser | Pure Python parser in a separate process without secrets | Secrets yes |
+| A file that keeps crashing the worker | At most 5 attempts | Yes |
+| HTML or scripts in a document running on our site | Shown as plain text; originals only as sandboxed downloads | Headers yes, page by hand |
+
+**Not covered:** files are not scanned for viruses, so someone could share an infected
+PDF. There is no limit on how many files a person uploads. The parsing process can still
+use the network and read files in its container.
+
 ## Still to come
 
-Permission leaks through search and answers, malicious uploads (stage 3) and prompt
-injection (stages 5 and 6).
+Permission leaks through search and answers (stages 4 and 5) and prompt injection
+(stages 5 and 6).

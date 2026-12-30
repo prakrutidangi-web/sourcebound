@@ -222,6 +222,167 @@ input[aria-invalid] {
   margin-top: 1.8rem; /* lines up with the inputs, below their labels */
 }
 
+.tabs {
+  display: flex;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.tabs a {
+  padding: 0.6rem 0;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+.tabs a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+  border-color: var(--accent);
+}
+
+.stack {
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+}
+.stack > .field {
+  width: 100%;
+}
+.stack p {
+  margin: 0;
+}
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+legend {
+  padding: 0;
+  font-weight: 600;
+}
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.6rem;
+  min-height: 2.25rem;
+  overflow-wrap: anywhere;
+}
+.choice input {
+  width: 1.1rem;
+  min-height: 1.1rem;
+  accent-color: var(--accent);
+}
+.people {
+  max-height: 16rem;
+  margin-left: 1.7rem;
+  overflow-y: auto;
+}
+
+.status {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.status[data-status='ready'] {
+  color: #1d6343;
+}
+.status[data-status='failed'] {
+  color: var(--danger);
+}
+.field-error {
+  display: block;
+}
+.manage {
+  margin: 1rem 0;
+  padding: 0.8rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.manage summary {
+  cursor: pointer;
+}
+.manage fieldset,
+.manage .actions {
+  margin-top: 1rem;
+}
+button.danger {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.views {
+  display: flex;
+  margin: 1.5rem 0 0;
+}
+.views button:first-child {
+  border-radius: 4px 0 0 4px;
+}
+.views button:last-child {
+  margin-left: -1px;
+  border-radius: 0 4px 4px 0;
+}
+.views button[aria-pressed='true'] {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.paper {
+  margin: 1.25rem 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.text {
+  padding: 2rem 1.5rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 40rem;
+}
+.pdf-page {
+  position: relative;
+  overflow: hidden;
+}
+.pdf-page canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* pdf.js places invisible, selectable text exactly over the drawn text. It sets
+   the variables used here on each piece. */
+.textLayer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  line-height: 1;
+  text-align: initial;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+.textLayer :is(span, br) {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+.textLayer > :not(.markedContent),
+.textLayer .markedContent span:not(.markedContent) {
+  --font-height: 0;
+  --scale-x: 1;
+  --rotate: 0deg;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+.textLayer .markedContent {
+  display: contents;
+}
+
 @media (max-width: 44rem) {
   .auth {
     grid-template-columns: 1fr;

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, Navigate, Outlet, Route, Routes } from 'react-router';
 import { api, toApiError, type ApiError, type User } from './api.ts';
 import { AuthPage } from './AuthPage.tsx';
+import { DocumentPage } from './DocumentPage.tsx';
 import { SessionContext, useSession } from './session.ts';
 import { Alert, LoadError, Loading } from './ui.tsx';
 import { useResource } from './useResource.ts';
@@ -48,7 +49,9 @@ export function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<WorkspacesPage />} />
-          <Route path="/w/:workspaceId" element={<WorkspacePage />} />
+          <Route path="/w/:workspaceId" element={<WorkspacePage tab="documents" />} />
+          <Route path="/w/:workspaceId/members" element={<WorkspacePage tab="members" />} />
+          <Route path="/d/:documentId" element={<DocumentPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

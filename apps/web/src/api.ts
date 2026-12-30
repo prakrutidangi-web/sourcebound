@@ -13,6 +13,26 @@ export interface Member extends User {
   role: Role;
 }
 
+export type Visibility = 'workspace' | 'restricted';
+export interface DocumentDetails {
+  id: string;
+  workspaceId: string;
+  title: string;
+  visibility: Visibility;
+  status: 'pending' | 'processing' | 'ready' | 'failed';
+  errorMessage: string | null;
+  mediaType: string;
+  byteSize: number;
+  createdAt: string;
+  uploadedBy: string | null;
+  canManage: boolean;
+}
+/** Positions count Unicode characters, as Python and PostgreSQL do. JavaScript differs. */
+export interface DocumentText {
+  content: string;
+  pages: { number: number; start: number; end: number }[];
+}
+
 export class ApiError extends Error {
   readonly status: number;
   /** Problems with individual form fields, keyed by field name. */
@@ -35,12 +55,15 @@ export async function api<T = void>(
   path: string,
   options: { method?: string; body?: unknown; signal?: AbortSignal } = {},
 ): Promise<T> {
+  const { body: input } = options;
+  const isJson = input !== undefined && !(input instanceof FormData);
   let response: Response;
   try {
     response = await fetch(`/api${path}`, {
       method: options.method ?? 'GET',
-      headers: options.body === undefined ? {} : { 'Content-Type': 'application/json' },
-      body: options.body === undefined ? null : JSON.stringify(options.body),
+      // For FormData the browser writes the header itself.
+      headers: isJson ? { 'Content-Type': 'application/json' } : {},
+      body: input instanceof FormData ? input : isJson ? JSON.stringify(input) : null,
       signal: options.signal ?? null,
     });
   } catch (error) {

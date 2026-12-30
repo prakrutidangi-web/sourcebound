@@ -10,8 +10,9 @@
     "node": ">=26"
   },
   "scripts": {
-    "dev": "concurrently -k -n api,ai,web -c blue,green,magenta \"npm run dev -w apps/api\" \"npm run dev:ai\" \"npm run dev -w apps/web\"",
+    "dev": "concurrently -k -n api,ai,worker,web -c blue,green,yellow,magenta \"npm run dev -w apps/api\" \"npm run dev:ai\" \"npm run dev:worker\" \"npm run dev -w apps/web\"",
     "dev:ai": "cd apps/ai && uv run --env-file ../../.env uvicorn sourcebound_ai.main:app --reload --host 127.0.0.1 --port 8100",
+    "dev:worker": "cd apps/ai && uv run --env-file ../../.env python -m sourcebound_ai.worker",
     "db:migrate": "npm run db:migrate -w apps/api",
     "db:reset": "npm run db:reset -w apps/api",
     "build": "npm run build --workspaces",

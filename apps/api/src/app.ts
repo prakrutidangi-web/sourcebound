@@ -2,6 +2,7 @@ import express, { type Express } from 'express';
 import type pg from 'pg';
 import { authRoutes } from './auth/routes.ts';
 import { Sessions } from './auth/sessions.ts';
+import { documentRoutes, workspaceDocumentRoutes } from './documents/routes.ts';
 import { handleErrors, notFound } from './errors.ts';
 import { requireSameOrigin } from './same-origin.ts';
 import { workspaceRoutes } from './workspaces/routes.ts';
@@ -73,7 +74,9 @@ export function createApp({
   app.use(requireSameOrigin);
   app.use(express.json({ limit: '100kb' }));
   app.use('/api/auth', authRoutes(pool, sessions));
+  app.use('/api/workspaces', workspaceDocumentRoutes(pool, sessions));
   app.use('/api/workspaces', workspaceRoutes(pool, sessions));
+  app.use('/api/documents', documentRoutes(pool, sessions));
 
   app.use(() => {
     throw notFound();

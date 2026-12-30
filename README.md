@@ -3,8 +3,8 @@
 A team knowledge workspace where every AI answer links to the exact passage that
 supports it.
 
-**Status: in development.** Accounts, workspaces and roles are built. Uploads, search
-and AI features are not built yet.
+**Status: in development.** Accounts, workspaces, uploads, background processing and
+the document viewer are built. Search and AI features are not built yet.
 
 ## Run it locally
 
@@ -44,7 +44,7 @@ Both ways use ports 5180 and 4100, so run one at a time.
 |---|---|
 | `apps/web` | React interface |
 | `apps/api` | Express API, the only service browsers can reach |
-| `apps/ai` | Private Python service for search and AI |
+| `apps/ai` | Private Python service, and the background worker |
 | `db/migrations` | Plain SQL migrations |
 | `docs/decisions` | Decision records |
 | `docs/threat-model.md` | What could go wrong, and what is done about it |

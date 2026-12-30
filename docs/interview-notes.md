@@ -63,3 +63,33 @@ reply for a real workspace as for an invented ID. Members whose role is too weak
 Member changes lock the workspace row, make the change, count the owners, and undo
 everything if none are left. Without the lock, two owners leaving at the same moment
 could each see the other as the remaining owner. A test runs exactly that race.
+
+## Stage 3: uploads, background processing and the viewer
+
+**1. Why use PostgreSQL as a job queue instead of Redis or RabbitMQ?**
+The document and its job are saved in one transaction, so an upload can never exist
+without its job. With a separate queue, a crash between the two writes would lose one of
+them. It is also one less service to run. The cost is that workers ask the database for
+work every second, and a dedicated queue would handle much higher volumes.
+
+**2. How does `for update skip locked` work?**
+A worker locks the row it picks. Other workers skip locked rows instead of waiting, so
+they immediately get a different job. Without `skip locked` they would queue up behind
+each other. A test has 8 workers share 40 jobs and checks that each job is claimed once.
+
+**3. What happens if a worker crashes halfway through?**
+Its job stays "running" with a lease that runs out after 3 minutes, and then another
+worker can claim it. An automated test covers this by letting a lease run out, and a
+manual check killed a real worker with `kill -9` in the middle of a job. After 5 attempts the job fails for good, so a file that crashes the worker cannot
+do so forever.
+
+**4. Can a job run twice?**
+Yes, if a worker is slow rather than dead. Results are saved only if the worker still
+holds the job, checked by worker name and attempt number in the same transaction. The
+slow worker finds it no longer does and throws its results away.
+
+**5. How do you handle malicious uploads?**
+The server decides the type from the file, not from what the browser claims. Parsing
+runs in a separate process with time and memory limits and no secrets. Originals are
+only sent as downloads, with headers that stop them running as a page on our site.
+Document text is shown as plain text, so HTML in it does nothing.

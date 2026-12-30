@@ -46,6 +46,18 @@ services:
     depends_on:
       migrate: { condition: service_completed_successfully }
 
+  # Same image as ai, different command. Add more with --scale worker=3.
+  worker:
+    profiles: [app]
+    build: { context: apps/ai }
+    command: ['python', '-m', 'sourcebound_ai.worker']
+    environment:
+      DATABASE_URL: *database-url
+    healthcheck: { disable: true } # it has no web server to check
+    restart: on-failure
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
   api:
     profiles: [app]
     build: { context: ., dockerfile: apps/api/Dockerfile }

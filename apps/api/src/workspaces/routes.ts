@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { currentUser, type Sessions } from '../auth/sessions.ts';
 import { HttpError, isUniqueViolation, notFound } from '../errors.ts';
 import { withTransaction } from '../db/transaction.ts';
+import { requireUuidParams } from '../params.ts';
 import { currentRole, requireRole, roleSchema, type Role } from './roles.ts';
 
 const workspaceInput = z.object({
@@ -15,16 +16,11 @@ const newMember = z.object({
 });
 const roleChange = z.object({ role: roleSchema });
 
-const isUuid = (value: unknown) => z.uuid().safeParse(value).success;
-
 export function workspaceRoutes(pool: pg.Pool, sessions: Sessions): Router {
   const router = Router();
   router.use(sessions.require);
 
-  // A malformed ID cannot match anything. Stop here, before PostgreSQL rejects it.
-  for (const name of ['workspaceId', 'userId']) {
-    router.param(name, (_req, _res, next, value) => next(isUuid(value) ? undefined : notFound()));
-  }
+  requireUuidParams(router, 'workspaceId', 'userId');
 
   router.get('/', async (_req, res) => {
     const { rows } = await pool.query(

@@ -11,3 +11,7 @@ Each record states a problem, the options, the choice and what it costs.
 | [0005](0005-password-hashing.md) | Passwords are hashed with Argon2id |
 | [0006](0006-sessions.md) | Sign-ins are database sessions that last 7 days |
 | [0007](0007-adding-members.md) | Owners add members by email address |
+| [0008](0008-pdf-extraction.md) | PDF text is extracted with pypdf, in a separate process |
+| [0009](0009-show-original-pdf-pages.md) | The viewer shows original PDF pages |
+| [0010](0010-only-uploaders-manage.md) | Only the uploader can share or delete a document |
+| [0011](0011-retry-temporary-failures.md) | Only temporary failures are retried |
