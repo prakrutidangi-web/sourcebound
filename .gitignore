@@ -19,3 +19,7 @@ coverage/
 .DS_Store
 .idea/
 .vscode/
+
+# Downloaded models and datasets
+/apps/ai/models/
+/experiments/data/

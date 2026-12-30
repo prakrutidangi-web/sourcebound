@@ -17,10 +17,11 @@
     "db:reset": "npm run db:reset -w apps/api",
     "build": "npm run build --workspaces",
     "typecheck": "npm run typecheck --workspaces && cd apps/ai && uv run mypy",
-    "lint": "eslint . && prettier --check . && cd apps/ai && uv run ruff check && uv run ruff format --check",
-    "format": "prettier --write . && cd apps/ai && uv run ruff format",
+    "lint": "eslint . && prettier --check . && cd apps/ai && uv run ruff check . ../../experiments --config pyproject.toml && uv run ruff format --check . ../../experiments --config pyproject.toml",
+    "format": "prettier --write . && cd apps/ai && uv run ruff format . ../../experiments --config pyproject.toml",
     "test": "npm run test:api && npm run test:ai",
     "test:api": "npm test -w apps/api",
+    "eval:check-questions": "cd apps/ai && PYTHONPATH=. uv run python ../../experiments/check_questions.py",
     "test:ai": "cd apps/ai && uv run --env-file ../../.env pytest"
   },
   "devDependencies": {

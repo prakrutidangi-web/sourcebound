@@ -1,0 +1,292 @@
+[[question]]
+id = "q01"
+question = "If I make a new API key today, will the old one stop working straight away?"
+answer = "No. Both keys can work while you switch over."
+evidence = [
+  { document = "console-api-guide.pdf", quote = '''Expiry. Keys last 180 days. Administrators get an email 21 days before and another 3 days before. Making a new key doesn't revoke the old one, so you can overlap them while you switch.''' },
+]
+
+[[question]]
+id = "q02"
+question = "I forgot to save my API key. Can support show it to me again?"
+answer = "No. You’ll need to make a new one."
+evidence = [
+  { document = "console-api-guide.pdf", quote = '''You'll see the key once. We only keep a hash of it, so if you lose it there's nothing we can do except help you make a new one.''' },
+]
+
+[[question]]
+id = "q03"
+question = "Our dashboard is set to Fahrenheit. What units will I get back from the API?"
+answer = "Always Celsius."
+evidence = [
+  { document = "console-api-guide.pdf", quote = '''HTTPS only, JSON in and out. Timestamps are ISO 8601 in UTC. Temperatures are always °C, regardless of what the account's dashboard is set to.''' },
+]
+
+[[question]]
+id = "q04"
+question = "I’ve switched the app to Polish. Will my reports be in Polish too?"
+answer = "No. Reports are still in English."
+evidence = [
+  { document = "console-release-notes.pdf", quote = '''Mobile app now in Welsh and Polish. Reports are English only for now.''' },
+]
+
+[[question]]
+id = "q05"
+question = "I can’t drag the site map on my old tablet. How else can I move around?"
+answer = "Use the arrow buttons."
+evidence = [
+  { document = "console-release-notes.pdf", quote = '''Site map won't drag on some older tablets. Use the arrow buttons for now''' },
+]
+
+[[question]]
+id = "q06"
+question = "There’s an hour missing from the chart for 25 October. Did we lose those readings?"
+answer = "No. It was a display issue."
+evidence = [
+  { document = "console-release-notes.pdf", quote = '''Day chart was missing an hour on 25 October when the clocks went back. Display issue only, no readings were lost''' },
+]
+
+[[question]]
+id = "q07"
+question = "If the internet goes down overnight, will the gateway still sound the alarm if the room gets too warm?"
+answer = "Yes. It keeps recording and the buzzer still works."
+evidence = [
+  { document = "customer-faq.pdf", quote = '''Your gateway carries on recording and its buzzer will still go off if a room warms up.We'll let you know once we haven't heard from it for 15 minutes.When you're back online the gap fills itself in. A normal weekend without internet is no problem.''' },
+]
+
+[[question]]
+id = "q08"
+question = "Why do we still get alerts after the room’s cooled down, and how can I tell if one’s late?"
+answer = "Some customers need them for inspections. Alerts more than five minutes late are marked as delayed."
+evidence = [
+  { document = "operations-meeting-notes.pdf", quote = '''Suvi - do we need to send late alerts at all if the temp's already recovered? Tobin + Maren both said yes, some customers need them for inspections. So: keep, but label clearly.''' },
+  { document = "customer-faq.pdf", quote = '''Sometimes a message gets held up on the way. Since November 2026 anything over 5 minutes late is marked as delayed so you can tell.''' },
+]
+
+[[question]]
+id = "q09"
+question = "My password reset emails go to an old address. Can support change it over the phone if I give them my PIN?"
+answer = "No. Ask your account admin to update it."
+evidence = [
+  { document = "customer-faq.pdf", quote = '''Click "Forgotten password" when you sign in.The link's good for 45 minutes. Old email address? Your admin can update it for you. Sorry, but we can't do it over the phone even if you've got your PIN.''' },
+]
+
+[[question]]
+id = "q10"
+question = "We’re on Regulated. Can I let an inspector see just one room’s records for last week?"
+answer = "Yes. Choose the room and dates under Reports > Guest link. The link expires after 14 days."
+evidence = [
+  { document = "customer-faq.pdf", quote = '''We've got an inspector coming. Can they see our records? If you're on Regulated, yes. Go to Reports > Guest link and choose which rooms and dates they can see.The link stops working after 14 days.''' },
+]
+
+[[question]]
+id = "q11"
+question = "We pay monthly. If we cancel in March, when does the service end and how long do we have to download our records?"
+answer = "Service ends on 30 April. You then have 60 days to download your records."
+evidence = [
+  { document = "customer-faq.pdf", quote = '''Settings > Plan > Cancel (admins only). If you pay monthly it runs until the last day of the following month. Anything you've bought is yours to keep, though without a subscription the gateway's not much more than a buzzer.''' },
+  { document = "customer-faq.pdf", quote = '''You've got 60 days after your subscription ends to download everything as a spreadsheet.Then it's deleted. It can take another 35 days to drop out of our backups.''' },
+]
+
+[[question]]
+id = "q12"
+question = "A caller doesn’t have their PIN. Can I read them the freezer temperature?"
+answer = "No. You can talk them through what to do, but you can’t give out readings or contact details."
+evidence = [
+  { document = "customer-support-guide.pdf", quote = '''Without a PIN you can still talk them through things. You can't read out readings or contact details.''' },
+]
+
+[[question]]
+id = "q13"
+question = "A customer pasted their API key into a support message. What should I do?"
+answer = "Delete the message and ask them to replace the key."
+evidence = [
+  { document = "customer-support-guide.pdf", quote = '''We never ask for passwords or API keys. If someone sends you one, delete the message and get them to replace it.''' },
+]
+
+[[question]]
+id = "q14"
+question = "I’ve just had a really rough call. Can I take a break before picking up the next one?"
+answer = "Yes. Take 15 minutes off the phones. You don’t need to explain why."
+evidence = [
+  { document = "customer-support-guide.pdf", quote = '''Some calls are horrible. Take 15 minutes off the phones afterwards, you don't have to explain it to anyone. If it's still bothering you the next day come and find me.''' },
+]
+
+[[question]]
+id = "q15"
+question = "A colleague and I want to swap support shifts. Do we need our manager’s OK?"
+answer = "No. Arrange the swap and update the rota yourself. If anyone would get less than 11 hours between shifts, speak to your shift lead first."
+evidence = [
+  { document = "employee-handbook.pdf", quote = '''Support staff work to the rota, which is published four weeks in advance. Swaps are fine and don't need manager approval, but (a) you must find the person to swap with, (b) you must update the rota yourself, and (c) nobody may end up with less than 11 hours between shifts. If (c) is a problem speak to your shift lead first.''' },
+]
+
+[[question]]
+id = "q16"
+question = "Can I save my five carried-over holiday days for July?"
+answer = "Normally, no. Use them by 30 June. Ask about an exception if sickness or parental leave got in the way."
+evidence = [
+  { document = "employee-handbook.pdf", quote = '''Up to five days can be carried over. They must be taken by 30 June, after which they are lost. The exceptions are where sickness or parental leave stopped you from using them, in which case talk to us.''' },
+]
+
+[[question]]
+id = "q17"
+question = "I’m too ill to work today. Is a message to my manager enough, and when do I need to send it?"
+answer = "Yes. Message by 09:30 on the first day. You don’t need to give details."
+evidence = [
+  { document = "employee-handbook.pdf", quote = '''5. Sickness absence Let your manager know by 09:30 on the first day. A message is fine and you needn't go into detail. If you can't do it yourself, have someone do it for you.''' },
+]
+
+[[question]]
+id = "q18"
+question = "I need realistic test data for a site with 400 probes. Can I pull a sample from Kestrel?"
+answer = "No. Use the generator. It can simulate up to 500 probes."
+evidence = [
+  { document = "engineering-onboarding-guide.pdf", quote = '''Never copy data out of Kestrel, not even "just one row". If you need something realistic use the generator, which will happily fake a site with up to 500 probes. Ask Lena how to drive it as the docs for it are poor.''' },
+]
+
+[[question]]
+id = "q19"
+question = "Do I still get paid for a quiet week on call if the pager never goes off?"
+answer = "Yes. You get £210 for the week."
+evidence = [
+  { document = "engineering-onboarding-guide.pdf", quote = '''It's £210 a week whether you get paged or not. If you get woken up between 23:00 and 07:00 take the next morning off, no need to check with anyone.''' },
+]
+
+[[question]]
+id = "q20"
+question = "Why did the gateway buzzer work during incident INC-2031 when the phone alerts didn’t?"
+answer = "The buzzer runs locally and doesn’t need the servers."
+evidence = [
+  { document = "incident-report-inc-2031.pdf", quote = '''Not affected: dashboards, reports, public API, and the buzzer on the gateway itself (it's local and doesn't need our servers).''' },
+]
+
+[[question]]
+id = "q21"
+question = "I’m emailing an encrypted confidential file to a supplier. Can I send the passphrase in a second email?"
+answer = "No. Use a different channel, such as a phone call."
+evidence = [
+  { document = "information-security-policy.pdf", quote = '''2.3 Confidential files sent outside the company must be encrypted. The passphrase must be sent separately using a different channel, e.g. file by email, passphrase by phone.''' },
+]
+
+[[question]]
+id = "q22"
+question = "I’ve just noticed my work laptop is missing and it’s midnight. Can I wait until morning to report it?"
+answer = "No. Report it to Security within an hour of discovering it’s missing."
+evidence = [
+  { document = "information-security-policy.pdf", quote = '''6.3 Loss or theft of any device holding company data must be reported to the Security team within one hour of discovery, including out of hours. Remote wipe depends on the device having power and a connection, so delay matters.''' },
+]
+
+[[question]]
+id = "q23"
+question = "I need step-free access. Where can I work while the Tilsworth Quay lift is out in October?"
+answer = "You can arrange a desk at Marrowgate."
+evidence = [
+  { document = "operations-meeting-notes.pdf", quote = '''Lift at Tilsworth Quay out of action 5-16 Oct. If you need step free access come and see me & we'll sort a desk at Marrowgate.''' },
+]
+
+[[question]]
+id = "q24"
+question = "Will I be able to see Heron’s all-buildings overview on my phone in the app?"
+answer = "No. The app will show regions, but the overview is outside the project’s scope."
+evidence = [
+  { document = "project-heron-plan.pdf", quote = '''Overview page in the mobile app (regions will show up there, the overview won't). Possible follow-on project''' },
+]
+
+[[question]]
+id = "q25"
+question = "Can we put the gateway inside the cold room to keep it close to the probes?"
+answer = "No. Condensation will damage it, and the warranty won’t cover that damage."
+evidence = [
+  { document = "quillet-gateway-product-guide.pdf", quote = '''CAUTION: Do not install the gateway inside a cold room. Condensation will damage the unit and is not covered by the warranty.''' },
+]
+
+[[question]]
+id = "q26"
+question = "Our router uses the same name for both Wi-Fi bands and the gateway won’t connect. What should we try?"
+answer = "Ask IT to separate the bands and connect to the 2.4 GHz network."
+evidence = [
+  { document = "quillet-gateway-product-guide.pdf", quote = '''Press and hold the round button for 6 seconds. Release when light 2 flashes blue. On your phone, join the network Quillet-Setup and follow the on-screen steps. Only 2.4 GHz networks are supported. If your router uses a single name for 2.4 and 5 GHz and setup fails, ask your IT provider to separate them.''' },
+]
+
+[[question]]
+id = "q27"
+question = "We can’t leave a room without a probe during calibration. When should we ask for a loaner?"
+answer = "Ask when you book the calibration."
+evidence = [
+  { document = "quillet-gateway-product-guide.pdf", quote = '''Annual calibration of probes is recommended. The Brindlemoor calibration service (Marrowgate) has a turnaround of 8 working days and includes a certificate. Loan probes are available on request; please ask at the time of booking.''' },
+]
+
+[[question]]
+id = "q28"
+question = "I stayed with my sister on a work trip. Can I claim anything to thank her?"
+answer = "Yes. You can claim £30 a night without a receipt."
+evidence = [
+  { document = "travel-and-expense-policy.pdf", quote = '''Staying with friends or family instead? You can claim £30 a night towards a thank-you. No receipt required for this one.''' },
+]
+
+[[question]]
+id = "q29"
+question = "I lost a £28 taxi receipt. Can I use my card statement instead?"
+answer = "No. Use the missing receipt form in Tally. You can use it three times a year."
+evidence = [
+  { document = "travel-and-expense-policy.pdf", quote = '''Needed for anything over £10. Photos are fine so long as we can read the date, supplier and amount. A card statement or booking confirmation is not a receipt. Lost it? Use the missing receipt form in Tally. Max. 3 per person per year.''' },
+]
+
+[[question]]
+id = "q30"
+question = "My expenses are still waiting for approval. How early does my manager need to sign off for me to get paid on the 25th?"
+answer = "At least three working days before the 25th."
+evidence = [
+  { document = "travel-and-expense-policy.pdf", quote = '''We pay on the 10th and 25th of the month. To make a payment run your claim must be approved, not just submitted, 3 working days before.''' },
+]
+
+[[question]]
+id = "u01"
+question = "Which older tablet models have trouble dragging the site map?"
+answerable = false
+
+[[question]]
+id = "u02"
+question = "When will reports be available in Polish?"
+answerable = false
+
+[[question]]
+id = "u03"
+question = "Can I see who opened the guest link I sent to our inspector?"
+answerable = false
+
+[[question]]
+id = "u04"
+question = "How much does it cost to borrow a probe during calibration?"
+answerable = false
+
+[[question]]
+id = "u05"
+question = "Who pays the return postage on a probe we borrowed while ours was being calibrated?"
+answerable = false
+
+[[question]]
+id = "u06"
+question = "Is there somewhere secure to lock my bike at Marrowgate?"
+answerable = false
+
+[[question]]
+id = "u07"
+question = "Can I bring my dog into the office on a Friday?"
+answerable = false
+
+[[question]]
+id = "u08"
+question = "Which headset model does IT give new support staff?"
+answerable = false
+
+[[question]]
+id = "u09"
+question = "Which payslip will my first week of on-call pay show up on?"
+answerable = false
+
+[[question]]
+id = "u10"
+question = "Can I earn personal hotel loyalty points on a room booked for a work trip?"
+answerable = false
+

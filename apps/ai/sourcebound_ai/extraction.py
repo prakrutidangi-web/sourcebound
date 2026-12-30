@@ -67,11 +67,26 @@ def extract_text(data: bytes, media_type: str, timeout: float = TIMEOUT_SECONDS)
 
 # ---- Everything below runs inside the separate process ----
 
+# Many PDFs store pairs such as "fi" as one joined character. Searching for "offline"
+# would then miss a page that visibly contains it.
+LIGATURES = str.maketrans(
+    {
+        "\ufb00": "ff",
+        "\ufb01": "fi",
+        "\ufb02": "fl",
+        "\ufb03": "ffi",
+        "\ufb04": "ffl",
+        "\ufb05": "st",
+        "\ufb06": "st",
+    }
+)
+
 
 def clean(text: str) -> str:
     """Makes text safe to store. Must run before any position is calculated."""
     text = text.replace("\r\n", "\n").replace("\r", "\n")
     text = text.replace("\x00", "")  # PostgreSQL cannot store this character
+    text = text.translate(LIGATURES)
     # Broken PDFs can produce half of a surrogate pair, which is not valid text.
     return text.encode("utf-8", errors="replace").decode("utf-8")
 

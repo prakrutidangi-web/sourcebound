@@ -30,7 +30,8 @@ select = ["E", "F", "I", "UP", "B", "SIM", "S", "ASYNC"]
 [tool.mypy]
 strict = true
 plugins = ["pydantic.mypy"]
-files = ["sourcebound_ai", "tests"]
+files = ["sourcebound_ai", "tests", "../../experiments"]
+mypy_path = "."
 
 [dependency-groups]
 dev = [

@@ -18,6 +18,13 @@ def test_text_is_cleaned_before_positions_are_calculated() -> None:
     assert extract_text(raw, "text/markdown").content == "one\ntwo\nthree"
 
 
+def test_joined_letters_become_searchable_before_positions_are_calculated() -> None:
+    raw = "o\ufb04ine \ufb01eld, \ufb02ow, sta\ufb00, o\ufb03ce"
+    content = extract_text(raw.encode(), "text/plain").content
+    assert content == "offline field, flow, staff, office"
+    assert content[8:13] == "field"
+
+
 def test_pdf_pages_point_at_their_own_text() -> None:
     extracted = extract_text(make_pdf("First page", "", "Third page"), PDF)
     texts = [extracted.content[page.start : page.end] for page in extracted.pages]

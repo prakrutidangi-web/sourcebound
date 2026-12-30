@@ -15,3 +15,5 @@ Each record states a problem, the options, the choice and what it costs.
 | [0009](0009-show-original-pdf-pages.md) | The viewer shows original PDF pages |
 | [0010](0010-only-uploaders-manage.md) | Only the uploader can share or delete a document |
 | [0011](0011-retry-temporary-failures.md) | Only temporary failures are retried |
+| [0012](0012-embedding-model.md) | Search uses bge-small-en-v1.5 on ONNX Runtime |
+| [0013](0013-search-experiment-plan.md) | Search experiment plan |
