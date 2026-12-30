@@ -188,4 +188,14 @@ plausible on different documents searched together. It cannot rank the methods r
 
 ## Changes after approval
 
-None.
+**2026-12-30, before any search result was seen.** Details the plan left open:
+
+- Coverage counts characters of evidence. The token budget counts text tokens only,
+  because the two special tokens carry no text. The last chunk is cut after the last
+  whole word that fits.
+- The four keyword settings are compared as pairs, on keyword search alone with no
+  overlap. Overlap is then chosen on the average of keyword and vector search. The nine
+  fusion settings are also compared as pairs.
+- If one paragraph appears twice in a paper, the first place counts.
+- When no word of a question matches, its top keyword score is 0.
+- With several annotators, each metric takes its own best annotator.

@@ -24,6 +24,8 @@
     "test": "npm run test:api && npm run test:ai",
     "test:api": "npm test -w apps/api",
     "eval:check-questions": "cd apps/ai && PYTHONPATH=. uv run python ../../experiments/check_questions.py",
+    "eval:tune": "cd apps/ai && PYTHONPATH=. uv run --env-file ../../.env python ../../experiments/tune.py",
+    "eval:final": "cd apps/ai && PYTHONPATH=. uv run --env-file ../../.env python ../../experiments/final.py",
     "test:ai": "cd apps/ai && uv run --env-file ../../.env pytest"
   },
   "devDependencies": {

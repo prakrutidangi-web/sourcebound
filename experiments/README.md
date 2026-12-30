@@ -1,12 +1,18 @@
 # Search experiments
 
-Everything here is separate from the app. Experiments will use their own database,
+Everything here is separate from the app. Experiments use their own database,
 `sourcebound_eval`, and never read or write the app's data.
 
 | Path | Contents |
 |---|---|
 | `my-questions/` | Prakruti's questions about 12 fictional, AI-written documents |
 | `check_questions.py` | Checks that those questions are complete and their quotes exist |
+| `qasper.py`, `own_questions.py` | Read the two question sets into the shape in `corpus.py` |
+| `index.py` | Runs the app's own search queries over them |
+| `metrics.py`, `scoring.py` | Recall@5, MRR, evidence coverage and intervals |
+| `tune.py` | `npm run eval:tune`: chooses settings on development data (about 12 minutes) |
+| `final.py` | `npm run eval:final`: scores the frozen settings, once |
+| `results/` | The reports |
 | `data/` | Downloaded datasets. Git-ignored |
 
 The method is fixed in advance in

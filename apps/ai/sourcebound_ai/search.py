@@ -22,7 +22,7 @@ AsyncConnection = psycopg.AsyncConnection[tuple[object, ...]]
 # How many results each search passes on to be combined.
 CANDIDATES = 50
 
-# Starting values from docs/decisions/0013. The experiment will confirm or change them.
+# Chosen on QASPER's development data. See experiments/results/development.md.
 CHUNK_TOKENS = 256
 CHUNK_OVERLAP = 0.0
 KEYWORD_LENGTH_NORMALISATION = 0
