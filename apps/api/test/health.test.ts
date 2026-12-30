@@ -2,8 +2,8 @@ import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import request from 'supertest';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { createApp } from '../src/app.ts';
 import { loadConfig } from '../src/config.ts';
+import { createTestApp } from './client.ts';
 import { createTestPool } from './database.ts';
 
 const pool = createTestPool();
@@ -27,14 +27,14 @@ afterAll(async () => {
 
 describe('GET /api/health', () => {
   it('reports ok when the database and AI service respond', async () => {
-    const res = await request(createApp({ pool, aiServiceUrl })).get('/api/health');
+    const res = await request(createTestApp(pool, { aiServiceUrl })).get('/api/health');
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ status: 'ok', checks: { database: 'ok', ai: 'ok' } });
   });
 
   it('returns 503 and names the part that is down', async () => {
     aiStatus = 500;
-    const res = await request(createApp({ pool, aiServiceUrl })).get('/api/health');
+    const res = await request(createTestApp(pool, { aiServiceUrl })).get('/api/health');
     expect(res.status).toBe(503);
     expect(res.body).toEqual({
       status: 'degraded',

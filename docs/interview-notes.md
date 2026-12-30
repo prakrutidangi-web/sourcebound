@@ -33,3 +33,33 @@ Without one, PostgreSQL compares the query with every candidate, which is exact.
 HNSW index is faster but approximate, and combined with a permission filter it can
 return fewer results than requested. I want to measure whether exact search is too
 slow before giving up accuracy.
+
+## Stage 2: accounts, workspaces and roles
+
+**1. Why database sessions instead of JWTs?**
+I wanted signing out to work immediately. A JWT stays valid until it expires unless
+you also keep a list of cancelled tokens, and checking that list is a database read
+anyway. My sessions are random tokens in an httpOnly cookie, and the database stores
+only their hash. The cost is one indexed read per request.
+
+**2. Why Argon2id for passwords but plain SHA-256 for session tokens?**
+People choose guessable passwords, so each guess has to be slow and use a lot of
+memory. A session token is 256 random bits. Nobody can guess that at any speed, so a
+fast hash is enough, and it runs on every request.
+
+**3. How does login rate limiting handle many requests at once?**
+Each attempt is recorded as failed before counting. If I counted first, a burst of
+parallel guesses would all see zero failures and all get through. There are three
+limits: per email and address, per address, and a much higher one per email, because
+a low limit per email would let a stranger lock someone out. One test sends 20
+guesses at once and checks that at most 5 passwords are actually checked.
+
+**4. Why does an outsider get 404 instead of 403?**
+A 403 would confirm that the workspace exists. An outsider gets exactly the same
+reply for a real workspace as for an invented ID. Members whose role is too weak get
+403, since they already know it exists.
+
+**5. How do you stop a workspace from losing its last owner?**
+Member changes lock the workspace row, make the change, count the owners, and undo
+everything if none are left. Without the lock, two owners leaving at the same moment
+could each see the other as the remaining owner. A test runs exactly that race.

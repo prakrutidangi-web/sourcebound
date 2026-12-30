@@ -5,6 +5,9 @@ const schema = z.object({
   API_HOST: z.string().default('127.0.0.1'),
   API_PORT: z.coerce.number().int().min(1).max(65535).default(4100),
   AI_SERVICE_URL: z.url({ protocol: /^https?$/ }).default('http://127.0.0.1:8100'),
+  // Secure unless someone deliberately turns it off.
+  COOKIE_SECURE: z.stringbool().default(true),
+  TRUSTED_PROXIES: z.coerce.number().int().min(0).default(0),
 });
 
 export type Config = z.infer<typeof schema>;

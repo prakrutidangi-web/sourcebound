@@ -3,8 +3,8 @@
 A team knowledge workspace where every AI answer links to the exact passage that
 supports it.
 
-**Status: in development.** The database schema, service skeletons and test setup
-exist. Accounts, uploads, search and AI features are not built yet.
+**Status: in development.** Accounts, workspaces and roles are built. Uploads, search
+and AI features are not built yet.
 
 ## Run it locally
 
@@ -47,3 +47,4 @@ Both ways use ports 5180 and 4100, so run one at a time.
 | `apps/ai` | Private Python service for search and AI |
 | `db/migrations` | Plain SQL migrations |
 | `docs/decisions` | Decision records |
+| `docs/threat-model.md` | What could go wrong, and what is done about it |

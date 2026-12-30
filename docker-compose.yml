@@ -54,6 +54,8 @@ services:
       API_HOST: 0.0.0.0
       API_PORT: '4100'
       AI_SERVICE_URL: http://ai:8100
+      COOKIE_SECURE: 'false' # this stack is plain HTTP on 127.0.0.1
+      TRUSTED_PROXIES: '1' # nginx in the web container
     ports:
       - '127.0.0.1:4100:4100'
     depends_on:

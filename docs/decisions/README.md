@@ -8,3 +8,6 @@ Each record states a problem, the options, the choice and what it costs.
 | [0002](0002-visibility-as-sql-function.md) | The visibility rule is one SQL function |
 | [0003](0003-files-in-postgres.md) | Uploaded files are stored in PostgreSQL |
 | [0004](0004-hide-saved-work-after-access-loss.md) | Saved answers and reports are hidden when access to a source is lost |
+| [0005](0005-password-hashing.md) | Passwords are hashed with Argon2id |
+| [0006](0006-sessions.md) | Sign-ins are database sessions that last 7 days |
+| [0007](0007-adding-members.md) | Owners add members by email address |
